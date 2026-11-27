@@ -52,7 +52,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <p className="text-xs font-medium uppercase tracking-widest text-emerald-900">
-                  Propuesta Técnica Formal · La Puerta y Valera, Estado Trujillo
+                  Propuesta Técnica Formal · La Puerta, Estado Trujillo · Autor: Jesus Berrios
                 </p>
                 <h1
                   className="font-display text-4xl lg:text-5xl font-semibold tracking-tight text-zinc-900 leading-[1.12]"

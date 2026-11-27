@@ -30,7 +30,10 @@ export default function App() {
   const [simParams, setSimParams] = useState<SimulationParams>(
     DEFAULT_SIMULATION_PARAMS
   );
-  const [metadata, setMetadata] = useState<ProposalMetadata>(DEFAULT_METADATA);
+  const [metadata, setMetadata] = useState<ProposalMetadata>({
+    ...DEFAULT_METADATA,
+    authors: 'Jesus Berrios',
+  });
   const [financing, setFinancing] = useState<FinancingMix>(DEFAULT_FINANCING);
 
   const { summary: simSummary } = runHourlySimulation(
@@ -150,7 +153,7 @@ export default function App() {
         <div className="mx-auto max-w-[1280px] px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <span>
             La Puerta Sostenible · Propuesta Técnica de Movilidad Activa (Estado
-            Trujillo)
+            Trujillo) · Elaborado por {metadata.authors}
           </span>
           <div className="flex items-center gap-6">
             <button

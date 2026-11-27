@@ -205,49 +205,150 @@ export const NetworkTopographyView: React.FC<NetworkTopographyViewProps> = ({
               <div className="flex items-center gap-2 text-xs font-medium text-zinc-700">
                 <Mountain className="h-4 w-4 text-emerald-900" />
                 <span>
-                  Corredor Geográfico La Puerta — Valera (Radio urbano &lt; 5 km)
+                  Cuadrícula Topográfica La Puerta — Valera (Radio urbano &lt; 5 km)
                 </span>
               </div>
-              <div className="flex items-center gap-4 text-xs text-zinc-500">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-500">
                 <span>● Corto Plazo</span>
-                <span>◆ Nodo Transporte Público</span>
+                <span>◆ Transporte Público</span>
                 {includeMediumTerm && <span>○ Mediano Plazo</span>}
               </div>
             </div>
 
-            <div className="relative w-full overflow-hidden rounded-lg border border-[#DDE2DC] bg-[#F3F5F1]">
+            <div className="relative w-full overflow-hidden rounded-lg border border-[#DDE2DC] bg-[#F4F6F2]">
               <svg
                 viewBox="0 0 920 520"
                 className="w-full h-auto block select-none"
                 role="img"
-                aria-label="Mapa topográfico esquemático de las estaciones de bicicletas compartidas en La Puerta y Valera"
+                aria-label="Mapa topográfico en cuadrícula de las estaciones en La Puerta con curvas de nivel sombreadas según altitud"
               >
-                {/* Topographic Contour Lines */}
+                <defs>
+                  <pattern
+                    id="topo-grid"
+                    width="80"
+                    height="65"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <path
+                      d="M 80 0 L 0 0 0 65"
+                      fill="none"
+                      stroke="#D3DBD0"
+                      strokeWidth="0.75"
+                      strokeDasharray="2 3"
+                    />
+                  </pattern>
+                </defs>
+
+                {/* Base Hypsometric Band: < 1.700 m (Valle / Acceso Sur) */}
+                <rect x="0" y="0" width="920" height="520" fill="#F1F4EE" />
+
+                {/* Contour Band 1.700 - 1.740 m */}
                 <path
-                  d="M -20 480 Q 240 390, 480 260 T 940 80"
-                  fill="none"
-                  stroke="#DCE2D9"
-                  strokeWidth="1.5"
-                  strokeDasharray="6 6"
+                  d="M 110 520 C 170 430, 260 360, 390 295 C 520 230, 620 140, 720 0 L 920 0 L 920 520 Z"
+                  fill="#E2EAE0"
+                  stroke="#C4D1C0"
+                  strokeWidth="1.2"
                 />
+
+                {/* Contour Band 1.740 - 1.780 m */}
                 <path
-                  d="M -20 420 Q 220 330, 440 210 T 940 30"
-                  fill="none"
-                  stroke="#DCE2D9"
-                  strokeWidth="1.5"
+                  d="M 275 520 C 310 420, 340 310, 445 245 C 555 180, 650 110, 775 0 L 920 0 L 920 520 Z"
+                  fill="#CEDBC9"
+                  stroke="#AEBFB0"
+                  strokeWidth="1.3"
                 />
+
+                {/* Contour Band 1.780 - 1.815 m */}
                 <path
-                  d="M 40 530 Q 320 410, 560 280 T 950 150"
-                  fill="none"
-                  stroke="#DCE2D9"
+                  d="M 465 520 C 510 405, 555 290, 635 215 C 715 140, 770 80, 845 0 L 920 0 L 920 520 Z"
+                  fill="#B4C6AE"
+                  stroke="#8FA78A"
+                  strokeWidth="1.4"
+                />
+
+                {/* Contour Band > 1.815 m (Cota Alta Mirador / Cordillera) */}
+                <path
+                  d="M 650 520 C 685 415, 700 280, 745 190 C 785 110, 835 55, 895 0 L 920 0 L 920 520 Z"
+                  fill="#94AC8E"
+                  stroke="#6D8768"
                   strokeWidth="1.5"
                 />
+
+                {/* Peak Ridge Shading > 1.835 m */}
+                <path
+                  d="M 745 200 C 780 125, 835 70, 920 25 L 920 270 C 845 265, 780 245, 745 200 Z"
+                  fill="#758F70"
+                  stroke="#536C4F"
+                  strokeWidth="1.4"
+                />
+
+                {/* Coordinate Map Grid Overlay */}
+                <rect x="0" y="0" width="920" height="520" fill="url(#topo-grid)" />
+
+                {/* Grid Axis Labels (Metric Scale & Sectors) */}
+                {['0.0 km', '1.0 km', '2.0 km', '3.0 km', '4.0 km'].map(
+                  (label, i) => (
+                    <text
+                      key={label}
+                      x={40 + i * 200}
+                      y={18}
+                      className="fill-zinc-600 text-[10px] font-mono tabular-nums"
+                    >
+                      {label}
+                    </text>
+                  )
+                )}
+                {['N 1.0', 'N 2.0', 'N 3.0', 'N 4.0'].map((label, i) => (
+                  <text
+                    key={label}
+                    x={10}
+                    y={78 + i * 130}
+                    className="fill-zinc-500 text-[10px] font-mono tabular-nums"
+                  >
+                    {label}
+                  </text>
+                ))}
+
+                {/* Elevation Contour Labels */}
+                <text
+                  x="255"
+                  y="392"
+                  transform="rotate(-28 255 392)"
+                  className="fill-zinc-600 text-[10px] font-mono"
+                >
+                  1.700 m
+                </text>
+                <text
+                  x="430"
+                  y="270"
+                  transform="rotate(-24 430 270)"
+                  className="fill-zinc-700 text-[10px] font-mono"
+                >
+                  1.740 m
+                </text>
+                <text
+                  x="612"
+                  y="222"
+                  transform="rotate(-32 612 222)"
+                  className="fill-zinc-800 text-[10px] font-mono"
+                >
+                  1.780 m
+                </text>
+                <text
+                  x="768"
+                  y="148"
+                  transform="rotate(-36 768 148)"
+                  className="fill-zinc-900 text-[10px] font-mono font-semibold"
+                >
+                  1.820 m
+                </text>
 
                 {/* Primary Road Axis: Valera <-> Mendoza Fría <-> La Puerta <-> Mirador */}
                 <path
                   d="M 45 495 L 165 380 L 245 325 L 365 265 L 470 235 L 575 185 L 685 140 L 780 95"
                   fill="none"
-                  stroke="#C5CEC2"
+                  stroke="#3F4A3E"
+                  strokeOpacity="0.35"
                   strokeWidth="10"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -257,33 +358,38 @@ export const NetworkTopographyView: React.FC<NetworkTopographyViewProps> = ({
                   fill="none"
                   stroke="#FFFFFF"
                   strokeWidth="2"
-                  strokeDasharray="8 6"
+                  strokeDasharray="7 5"
                 />
 
                 {/* Secondary Urban Loop: Mercado <-> Ambulatorio <-> Plaza <-> Paseo */}
                 <path
                   d="M 365 265 L 410 145 L 575 185"
                   fill="none"
-                  stroke="#94A396"
-                  strokeWidth="3"
+                  stroke="#14532D"
+                  strokeOpacity="0.55"
+                  strokeWidth="2.5"
                   strokeDasharray="4 4"
                 />
 
                 {/* Geographic Labels */}
                 <text
-                  x="760"
+                  x="902"
                   y="45"
-                  className="fill-zinc-500 text-[11px] font-mono"
+                  className="fill-zinc-900 text-[11px] font-mono font-semibold"
                   textAnchor="end"
+                  paintOrder="stroke"
+                  stroke="#FFFFFF"
+                  strokeWidth="3"
+                  strokeOpacity="0.7"
                 >
-                  CORDILLERA NORTE · 1.835 m
+                  COTA ALTA · 1.835 m
                 </text>
                 <text
                   x="30"
                   y="508"
-                  className="fill-zinc-500 text-[11px] font-mono"
+                  className="fill-zinc-700 text-[11px] font-mono font-medium"
                 >
-                  CORREDOR HACIA VALERA
+                  VALLE / CORREDOR VALERA
                 </text>
 
                 {/* Station Nodes */}
@@ -294,7 +400,7 @@ export const NetworkTopographyView: React.FC<NetworkTopographyViewProps> = ({
                       ? '#0284C7'
                       : isSelected
                       ? '#14532D'
-                      : '#27272A';
+                      : '#18181B';
 
                   return (
                     <g
@@ -306,9 +412,9 @@ export const NetworkTopographyView: React.FC<NetworkTopographyViewProps> = ({
                         <circle
                           cx={st.x}
                           cy={st.y}
-                          r={22}
+                          r={23}
                           fill="#14532D"
-                          opacity={0.14}
+                          opacity={0.18}
                         />
                       )}
                       {st.transitHub ? (
@@ -336,17 +442,25 @@ export const NetworkTopographyView: React.FC<NetworkTopographyViewProps> = ({
                         x={st.x}
                         y={st.y - 15}
                         textAnchor="middle"
+                        paintOrder="stroke"
+                        stroke="#FFFFFF"
+                        strokeWidth="3.5"
+                        strokeLinejoin="round"
                         className={`text-[11px] font-mono font-semibold ${
-                          isSelected ? 'fill-emerald-900' : 'fill-zinc-800'
+                          isSelected ? 'fill-emerald-950' : 'fill-zinc-900'
                         }`}
                       >
-                        {st.code}
+                        {st.code} · {st.elevationM}m
                       </text>
                       <text
                         x={st.x}
                         y={st.y + 23}
                         textAnchor="middle"
-                        className="text-[10px] fill-zinc-600 font-medium"
+                        paintOrder="stroke"
+                        stroke="#FFFFFF"
+                        strokeWidth="3.5"
+                        strokeLinejoin="round"
+                        className="text-[10px] fill-zinc-800 font-semibold"
                       >
                         {st.name.length > 22
                           ? `${st.name.slice(0, 21)}…`
@@ -356,6 +470,35 @@ export const NetworkTopographyView: React.FC<NetworkTopographyViewProps> = ({
                   );
                 })}
               </svg>
+            </div>
+
+            {/* Hypsometric Contour Scale Legend */}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-600">
+              <span className="font-medium text-zinc-700">
+                Escala hipsométrica (curvas de nivel):
+              </span>
+              <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] tabular-nums">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-3 w-4 rounded-xs border border-[#C4D1C0] bg-[#F1F4EE]" />
+                  &lt;1.700 m
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-3 w-4 rounded-xs border border-[#AEBFB0] bg-[#E2EAE0]" />
+                  1.700–1.740 m
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-3 w-4 rounded-xs border border-[#8FA78A] bg-[#CEDBC9]" />
+                  1.740–1.780 m
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-3 w-4 rounded-xs border border-[#6D8768] bg-[#B4C6AE]" />
+                  1.780–1.815 m
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-3 w-4 rounded-xs border border-[#536C4F] bg-[#758F70]" />
+                  &gt;1.815 m
+                </span>
+              </div>
             </div>
           </div>
 

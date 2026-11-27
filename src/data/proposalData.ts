@@ -339,7 +339,7 @@ export const DEFAULT_METADATA: ProposalMetadata = {
   projectName: 'Sistema de Bicicletas Compartidas "La Puerta Sostenible"',
   institution: 'Facultad de Ingeniería — Núcleo Trujillo / Valera',
   faculty: 'Escuelas de Ingeniería Industrial e Ingeniería en Computación',
-  authors: 'Equipo Estudiantil de Ingeniería y Movilidad Sostenible',
+  authors: 'Jesus Berrios',
   advisor: 'Cátedra de Planificación Urbana y Sistemas Sostenibles',
   city: 'La Puerta — Corredor Valera, Estado Trujillo',
   submissionDate: 'Noviembre de 2026',
