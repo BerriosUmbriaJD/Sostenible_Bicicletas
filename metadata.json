@@ -1,0 +1,6 @@
+{
+  "name": "La Puerta Sostenible",
+  "description": "Propuesta Técnica Formal y laboratorio de ingeniería para el Sistema de Bicicletas Compartidas en La Puerta y Valera, Estado Trujillo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
